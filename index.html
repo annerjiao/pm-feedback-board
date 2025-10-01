@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Feedback Board</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <h2>Enter Board Password</h2>
+            <input type="password" id="password-input" placeholder="Enter password">
+            <button id="join-board">Join Board</button>
+        </div>
+    </div>
+
+    <div id="board-container" class="hidden">
+        <header>
+            <h1>PM Feedback Board</h1>
+            <div class="connection-status">
+                <span id="status-indicator" class="status-dot"></span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="board">
+            <div class="board-section good-pm">
+                <h2>Good PM</h2>
+                <div class="add-postit-container">
+                    <button class="add-postit-btn pink" id="add-good-postit">
+                        <span class="postit-icon">📝</span>
+                        Add Pink Post-it
+                    </button>
+                </div>
+                <div class="postits-container" id="good-postits"></div>
+            </div>
+
+            <div class="board-section bad-pm">
+                <h2>Bad PM</h2>
+                <div class="add-postit-container">
+                    <button class="add-postit-btn purple" id="add-bad-postit">
+                        <span class="postit-icon">📝</span>
+                        Add Purple Post-it
+                    </button>
+                </div>
+                <div class="postits-container" id="bad-postits"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="postit-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Add Your Note</h3>
+            <textarea id="postit-text" placeholder="Enter your feedback..." rows="4"></textarea>
+            <div class="modal-buttons">
+                <button id="save-postit">Save</button>
+                <button id="cancel-postit">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
